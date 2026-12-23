@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/main/resources/META-INF/pluginIcon_dark.svg">
+  <img src="src/main/resources/META-INF/pluginIcon.svg" width="96" height="96" alt="Run Preference logo">
+</picture>
+
 # Run Preference
 
 An IntelliJ IDEA plugin that replaces the run widget in the main toolbar with one icon for each run configuration you
