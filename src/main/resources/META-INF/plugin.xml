@@ -1,0 +1,41 @@
+<idea-plugin>
+    <id>dev.runpreference</id>
+    <name>Run Preference</name>
+    <vendor>Run Preference</vendor>
+    <description><![CDATA[
+    <p>Shows the run configurations you choose, in the order you choose, as icons in the main toolbar
+    instead of the IDE's run widget.</p>
+    <ul>
+      <li>Click an icon to run it, Shift+click to debug it.</li>
+      <li>Right-click for Run, Debug, other executors, Stop and Edit.</li>
+      <li>Choose and order the icons in <b>Settings | Tools | Run Preference</b>.</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable parentId="tools" id="dev.runpreference.settings" displayName="Run Preference"
+                             instance="dev.runpreference.RunIconsConfigurable" nonDefaultProject="true"/>
+    </extensions>
+
+    <projectListeners>
+        <listener topic="com.intellij.execution.RunManagerListener"
+                  class="dev.runpreference.RunConfigurationChangeListener"/>
+        <listener topic="com.intellij.execution.ExecutionListener"
+                  class="dev.runpreference.ProcessListener"/>
+    </projectListeners>
+
+    <actions>
+        <action id="NewUiRunWidget" class="dev.runpreference.HideableIdeRunWidget" overrides="true" text="Run Widget"/>
+
+        <action id="RunPreference.Configure" class="dev.runpreference.ConfigureRunIconsAction"
+                text="Configure Run Icons…" description="Choose the run configurations shown as toolbar icons">
+            <add-to-group group-id="RunMenu" anchor="after" relative-to-action="editRunConfigurations"/>
+        </action>
+
+        <group id="RunPreference.Icons" class="dev.runpreference.RunIconsGroup" text="Run Preference Icons">
+            <add-to-group group-id="MainToolbarRight" anchor="before" relative-to-action="NewUiRunWidget"/>
+        </group>
+    </actions>
+</idea-plugin>

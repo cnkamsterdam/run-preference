@@ -1,0 +1,46 @@
+# Run Preference
+
+An IntelliJ IDEA plugin that replaces the run widget in the main toolbar with one icon for each run configuration you
+choose, in the order you choose.
+
+Requires IntelliJ IDEA 2026.2.3 (build 262.10968) or newer.
+
+## Install
+
+1. Build `build/distributions/run-preference-<version>.zip` with `./gradlew buildPlugin`.
+2. In the IDE, open **Settings | Plugins**, click the gear icon and choose **Install Plugin from Disk…**.
+3. Select the zip and restart the IDE if it asks you to.
+
+## Use
+
+Choose the icons in **Settings | Tools | Run Preference**, or with **Run | Configure Run Icons…**.
+
+| Action on an icon | Result                                                            |
+|-------------------|-------------------------------------------------------------------|
+| Click             | Runs the configuration                                            |
+| Shift+click       | Debugs it                                                         |
+| Right-click       | Run, debug, stop, edit, remove from the toolbar, choose the icons |
+
+- A green dot marks a running configuration. The Stop button next to the icons is enabled while something is running.
+- Clicking an icon also selects that configuration in the IDE, so the Run and Debug shortcuts repeat it.
+- Configurations of the same type have the same icon, so they get a short label. You can change it in the settings.
+- The choice is stored in `.idea/workspace.xml`: it is personal and separate for each project.
+- Configurations that don't exist right now, for example on another branch, are hidden until they are back.
+- Temporary configurations become permanent when you add them, because the IDE discards old temporary ones.
+- The IDE's own widget returns when no icons are chosen.
+
+## Develop
+
+The plugin is compiled against the oldest supported IDE, `platformVersion` in `gradle.properties`, which Gradle
+downloads. `localIdePath` points to a newer, installed IDE to check as well.
+
+| Command                     | What it does                                    |
+|-----------------------------|-------------------------------------------------|
+| `./gradlew test`            | Runs the tests on the oldest supported IDE      |
+| `./gradlew test -PlocalIde` | Runs the tests on the installed IDE             |
+| `./gradlew runIde`          | Starts the oldest supported IDE with the plugin |
+| `./gradlew runLocalIde`     | Starts the installed IDE with the plugin        |
+| `./gradlew verifyPlugin`    | Checks binary compatibility with both IDEs      |
+
+The plugin uses a few internal platform APIs that have no public alternative, mainly to replace the run widget. Run
+`verifyPlugin` and the tests against new IDE versions before relying on them.
