@@ -17,6 +17,7 @@
     <extensions defaultExtensionNs="com.intellij">
         <projectConfigurable parentId="tools" id="com.cnkamsterdam.runpreference.settings" displayName="Run Preference"
                              instance="com.cnkamsterdam.runpreference.RunIconsConfigurable" nonDefaultProject="true"/>
+        <updateSettingsProvider implementation="com.cnkamsterdam.runpreference.GitHubUpdateSource"/>
     </extensions>
 
     <projectListeners>

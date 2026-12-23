@@ -7,9 +7,12 @@ Requires IntelliJ IDEA 2026.2.3 (build 262.10968) or newer.
 
 ## Install
 
-1. Build `build/distributions/run-preference-<version>.zip` with `./gradlew buildPlugin`.
+1. Download `run-preference-<version>.zip` from the
+   [latest release](https://github.com/cnkamsterdam/run-preference/releases/latest).
 2. In the IDE, open **Settings | Plugins**, click the gear icon and choose **Install Plugin from Disk…**.
 3. Select the zip and restart the IDE if it asks you to.
+
+The IDE finds new versions by itself, in this repository's latest release, and offers them like any other plugin update.
 
 ## Use
 
@@ -41,6 +44,23 @@ downloads. `localIdePath` points to a newer, installed IDE to check as well.
 | `./gradlew runIde`          | Starts the oldest supported IDE with the plugin |
 | `./gradlew runLocalIde`     | Starts the installed IDE with the plugin        |
 | `./gradlew verifyPlugin`    | Checks binary compatibility with both IDEs      |
+| `./gradlew buildPlugin`     | Builds the zip in `build/distributions`         |
 
 The plugin uses a few internal platform APIs that have no public alternative, mainly to replace the run widget. Run
 `verifyPlugin` and the tests against new IDE versions before relying on them.
+
+## Release
+
+Set `pluginVersion` in `gradle.properties`, commit, and push a tag with the same version:
+
+```sh
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+The [release workflow](.github/workflows/release.yml) then tests and builds the plugin and publishes it as a GitHub
+release. The release's `updatePlugins.xml` tells installed copies that there is a new version.
+
+---
+
+Made by [C&K Amsterdam](https://www.cnkamsterdam.com).

@@ -60,3 +60,26 @@ intellijPlatform {
 if (localIde.exists()) {
     intellijPlatformTesting.runIde.register("runLocalIde") { localPath = localIde }
 }
+
+/** Writes the file that tells installed copies of the plugin about this version. Each GitHub release contains it. */
+tasks.register("updatePluginsXml") {
+    val version = version.toString()
+    val sinceBuild = providers.gradleProperty("sinceBuild").get()
+    val file = layout.buildDirectory.file("distributions/updatePlugins.xml")
+    inputs.properties("version" to version, "sinceBuild" to sinceBuild)
+    outputs.file(file)
+    doLast {
+        file.get().asFile.writeText(
+            """
+            <plugins>
+                <plugin id="com.cnkamsterdam.runpreference" version="$version"
+                        url="https://github.com/cnkamsterdam/run-preference/releases/download/v$version/run-preference-$version.zip">
+                    <name>Run Preference</name>
+                    <vendor>C&amp;K Amsterdam</vendor>
+                    <idea-version since-build="$sinceBuild"/>
+                </plugin>
+            </plugins>
+            """.trimIndent() + "\n",
+        )
+    }
+}

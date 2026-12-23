@@ -1,0 +1,24 @@
+# Pushing a tag such as v0.2.0 releases that version. Installed copies of the plugin find it through updatePlugins.xml.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew test buildPlugin updatePluginsXml -PpluginVersion="${GITHUB_REF_NAME#v}"
+      - run: gh release create "$GITHUB_REF_NAME" build/distributions/* --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
