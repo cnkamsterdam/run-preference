@@ -35,6 +35,12 @@
             <add-to-group group-id="RunMenu" anchor="after" relative-to-action="editRunConfigurations"/>
         </action>
 
+        <group id="RunPreference.More" class="com.cnkamsterdam.runpreference.MoreRunActionsGroup" popup="true"
+               text="More Run Actions" icon="AllIcons.Actions.More">
+            <reference ref="editRunConfigurations"/>
+            <reference ref="RunPreference.Configure"/>
+        </group>
+
         <group id="RunPreference.Icons" class="com.cnkamsterdam.runpreference.RunIconsGroup" text="Run Preference Icons">
             <add-to-group group-id="MainToolbarRight" anchor="before" relative-to-action="NewUiRunWidget"/>
         </group>

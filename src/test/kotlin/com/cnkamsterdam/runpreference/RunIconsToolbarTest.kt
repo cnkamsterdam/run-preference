@@ -36,6 +36,8 @@ import javax.swing.JPanel
 private const val RUN = ToolWindowId.RUN
 private const val DEBUG = ToolWindowId.DEBUG
 private const val IDE_WIDGET = "NewUiRunWidget"
+private const val MORE = "RunPreference.More"
+private const val EDIT_CONFIGURATIONS = "editRunConfigurations"
 
 class RunIconsToolbarTest : BasePlatformTestCase() {
 
@@ -56,6 +58,7 @@ class RunIconsToolbarTest : BasePlatformTestCase() {
         val ids = mainToolbarActionIds()
 
         assertContainsElements(ids, IDE_WIDGET)
+        assertDoesntContain(ids, MORE)
         assertEmpty(buttons().filter { it.action is PlainStopAction })
     }
 
@@ -76,6 +79,7 @@ class RunIconsToolbarTest : BasePlatformTestCase() {
 
         assertSize(1, iconButtons())
         assertContainsElements(mainToolbarActionIds(), IDE_WIDGET)
+        assertDoesntContain(mainToolbarActionIds(), MORE)
         assertEmpty(buttons().filter { it.action is PlainStopAction })
     }
 
@@ -106,6 +110,17 @@ class RunIconsToolbarTest : BasePlatformTestCase() {
 
         assertInstanceOf(stop.action, PlainStopAction::class.java)
         assertFalse(stop.isEnabled)
+    }
+
+    fun `test run configurations can be added and deleted from the button after stop`() {
+        select(configurations.add("Alpha"))
+
+        val actions = mainToolbar().actions
+        val more = actions[actions.indexOfFirst { it is PlainStopAction } + 1]
+
+        assertEquals(MORE, actionManager.getId(more))
+        val children = (more as ActionGroup).getChildren(event(more))
+        assertEquals(listOf(EDIT_CONFIGURATIONS, "RunPreference.Configure"), children.map(actionManager::getId))
     }
 
     fun `test the stop button keeps the plain icon when the IDE adds a counter to it`() {
@@ -235,6 +250,12 @@ class RunIconsToolbarTest : BasePlatformTestCase() {
 
         stop(a)
         assertDoesntContain(menuTexts(a), "Stop 'Alpha'")
+    }
+
+    fun `test the menu leads to all run configurations`() {
+        val a = configurations.add("Alpha")
+
+        assertContainsElements(menuActions(a).mapNotNull(actionManager::getId), EDIT_CONFIGURATIONS)
     }
 
     fun `test the menu can remove the icon`() {

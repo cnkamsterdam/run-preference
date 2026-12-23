@@ -25,6 +25,8 @@ Choose the icons in **Settings | Tools | Run Preference**, or with **Run | Confi
 | Right-click       | Run, debug, stop, edit, remove from the toolbar, choose the icons |
 
 - A green dot marks a running configuration. The Stop button next to the icons is enabled while something is running.
+- The **⋮** button after Stop opens the IDE's **Edit Configurations…** dialog, where you add and delete configurations.
+  Put a new one on the toolbar with **Configure Run Icons…**, in the same menu.
 - Clicking an icon also selects that configuration in the IDE, so the Run and Debug shortcuts repeat it.
 - Configurations of the same type have the same icon, so they get a short label. You can change it in the settings.
 - The choice is stored in `.idea/workspace.xml`: it is personal and separate for each project.

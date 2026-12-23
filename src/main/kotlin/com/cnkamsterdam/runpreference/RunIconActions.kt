@@ -16,10 +16,12 @@ import com.intellij.openapi.actionSystem.ActionWrapperUtil
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.AnActionWrapper
+import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.intellij.openapi.actionSystem.IdeActions
 import com.intellij.openapi.actionSystem.OverridingAction
 import com.intellij.openapi.actionSystem.Presentation
 import com.intellij.openapi.actionSystem.Separator
+import com.intellij.openapi.actionSystem.ex.ActionUtil
 import com.intellij.openapi.actionSystem.ex.CustomComponentAction
 import com.intellij.openapi.actionSystem.impl.ActionButton
 import com.intellij.openapi.actionSystem.impl.ActionButtonWithText
@@ -36,7 +38,7 @@ import java.util.function.Supplier
 import javax.swing.JComponent
 import javax.swing.JPanel
 
-/** The chosen icons, followed by a Stop button when they take the place of the IDE's widget. */
+/** The chosen icons, followed by a Stop and a More button when they take the place of the IDE's widget. */
 internal class RunIconsGroup : ActionGroup(), DumbAware {
 
     // The toolbar recreates a button when its action changes, so equal icons must keep returning the same action.
@@ -48,7 +50,15 @@ internal class RunIconsGroup : ActionGroup(), DumbAware {
     override fun getChildren(e: AnActionEvent?): Array<AnAction> {
         val project = e?.project ?: return EMPTY_ARRAY
         val icons = visibleRunIcons(project).map { icon -> actions.computeIfAbsent(icon) { RunIconAction(it.id, it.label) } }
-        return (if (replacesIdeWidget(project)) icons + stop else icons).toTypedArray()
+        if (!replacesIdeWidget(project)) return icons.toTypedArray()
+        return (icons + listOfNotNull(stop, e.actionManager.getAction("RunPreference.More"))).toTypedArray()
+    }
+}
+
+/** Offers what only the IDE's widget had on the toolbar: adding, editing and deleting run configurations. */
+internal class MoreRunActionsGroup : DefaultActionGroup(), DumbAware {
+    init {
+        templatePresentation.putClientProperty(ActionUtil.HIDE_DROPDOWN_ICON, true)
     }
 }
 
@@ -126,7 +136,7 @@ internal class RunIconMenu(private val id: String) : ActionGroup(), DumbAware {
             add(Separator.create())
             add(EditAction(settings))
             add(RemoveAction(settings))
-            e.actionManager.getAction("RunPreference.Configure")?.let(::add)
+            listOf("editRunConfigurations", "RunPreference.Configure").mapNotNullTo(this, e.actionManager::getAction)
         }.toTypedArray()
     }
 
