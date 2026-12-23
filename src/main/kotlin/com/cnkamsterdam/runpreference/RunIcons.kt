@@ -1,4 +1,4 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.execution.ExecutionTargetManager
 import com.intellij.execution.Executor

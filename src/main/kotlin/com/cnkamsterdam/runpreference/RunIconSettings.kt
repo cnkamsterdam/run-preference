@@ -1,4 +1,4 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.ide.ActivityTracker
 import com.intellij.openapi.components.SerializablePersistentStateComponent

@@ -1,4 +1,4 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

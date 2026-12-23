@@ -1,11 +1,11 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.configurationStore.deserializeState
 import com.intellij.configurationStore.serialize
 import com.intellij.execution.RunManager
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import dev.runpreference.RunIconSettings.Entry
-import dev.runpreference.RunIconSettings.State
+import com.cnkamsterdam.runpreference.RunIconSettings.Entry
+import com.cnkamsterdam.runpreference.RunIconSettings.State
 
 class RunIconSettingsTest : BasePlatformTestCase() {
 

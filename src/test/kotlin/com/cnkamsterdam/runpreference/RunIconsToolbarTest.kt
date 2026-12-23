@@ -1,4 +1,4 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.execution.RunManager
 import com.intellij.execution.RunnerAndConfigurationSettings
@@ -27,8 +27,8 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.intellij.ui.IconManager
 import com.intellij.ui.PopupHandler
 import com.intellij.ui.icons.CoreIconManager
-import dev.runpreference.RunIconSettings.Entry
-import dev.runpreference.RunIconSettings.State
+import com.cnkamsterdam.runpreference.RunIconSettings.Entry
+import com.cnkamsterdam.runpreference.RunIconSettings.State
 import java.awt.event.InputEvent
 import java.awt.event.MouseEvent
 import javax.swing.JPanel

@@ -1,7 +1,7 @@
 <idea-plugin>
-    <id>dev.runpreference</id>
+    <id>com.cnkamsterdam.runpreference</id>
     <name>Run Preference</name>
-    <vendor>Run Preference</vendor>
+    <vendor url="https://www.cnkamsterdam.com">C&amp;K Amsterdam</vendor>
     <description><![CDATA[
     <p>Shows the run configurations you choose, in the order you choose, as icons in the main toolbar
     instead of the IDE's run widget.</p>
@@ -15,26 +15,26 @@
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <projectConfigurable parentId="tools" id="dev.runpreference.settings" displayName="Run Preference"
-                             instance="dev.runpreference.RunIconsConfigurable" nonDefaultProject="true"/>
+        <projectConfigurable parentId="tools" id="com.cnkamsterdam.runpreference.settings" displayName="Run Preference"
+                             instance="com.cnkamsterdam.runpreference.RunIconsConfigurable" nonDefaultProject="true"/>
     </extensions>
 
     <projectListeners>
         <listener topic="com.intellij.execution.RunManagerListener"
-                  class="dev.runpreference.RunConfigurationChangeListener"/>
+                  class="com.cnkamsterdam.runpreference.RunConfigurationChangeListener"/>
         <listener topic="com.intellij.execution.ExecutionListener"
-                  class="dev.runpreference.ProcessListener"/>
+                  class="com.cnkamsterdam.runpreference.ProcessListener"/>
     </projectListeners>
 
     <actions>
-        <action id="NewUiRunWidget" class="dev.runpreference.HideableIdeRunWidget" overrides="true" text="Run Widget"/>
+        <action id="NewUiRunWidget" class="com.cnkamsterdam.runpreference.HideableIdeRunWidget" overrides="true" text="Run Widget"/>
 
-        <action id="RunPreference.Configure" class="dev.runpreference.ConfigureRunIconsAction"
+        <action id="RunPreference.Configure" class="com.cnkamsterdam.runpreference.ConfigureRunIconsAction"
                 text="Configure Run Icons…" description="Choose the run configurations shown as toolbar icons">
             <add-to-group group-id="RunMenu" anchor="after" relative-to-action="editRunConfigurations"/>
         </action>
 
-        <group id="RunPreference.Icons" class="dev.runpreference.RunIconsGroup" text="Run Preference Icons">
+        <group id="RunPreference.Icons" class="com.cnkamsterdam.runpreference.RunIconsGroup" text="Run Preference Icons">
             <add-to-group group-id="MainToolbarRight" anchor="before" relative-to-action="NewUiRunWidget"/>
         </group>
     </actions>

@@ -1,4 +1,4 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.execution.ProgramRunnerUtil
 import com.intellij.execution.RunManager
@@ -30,7 +30,7 @@ import javax.swing.JTable
 import javax.swing.ListSelectionModel
 import javax.swing.table.TableCellRenderer
 
-private const val CONFIGURABLE_ID = "dev.runpreference.settings"
+private const val CONFIGURABLE_ID = "com.cnkamsterdam.runpreference.settings"
 
 /** Settings | Tools | Run Preference */
 internal class RunIconsConfigurable(private val project: Project) :

@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
-group = "dev.runpreference"
+group = "com.cnkamsterdam.runpreference"
 version = providers.gradleProperty("pluginVersion").get()
 
 val localIde = file(providers.gradleProperty("localIdePath").get())

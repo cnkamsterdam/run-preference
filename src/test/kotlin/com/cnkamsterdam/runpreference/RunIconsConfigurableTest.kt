@@ -1,11 +1,11 @@
-package dev.runpreference
+package com.cnkamsterdam.runpreference
 
 import com.intellij.testFramework.TestActionEvent
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.intellij.ui.CommonActionsPanel
 import com.intellij.util.ui.UIUtil
-import dev.runpreference.RunIconSettings.Entry
-import dev.runpreference.RunIconSettings.State
+import com.cnkamsterdam.runpreference.RunIconSettings.Entry
+import com.cnkamsterdam.runpreference.RunIconSettings.State
 import javax.swing.JComponent
 import javax.swing.JTable
 
